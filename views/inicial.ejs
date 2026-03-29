@@ -1,0 +1,82 @@
+<section class="page-hero mt-4">
+    <span class="hero-tag">Projeto Web com NestJS e EJS</span>
+    <h1 class="display-6 fw-bold mb-3"><%= titulo %></h1>
+    <p class="lead mb-3">
+        Esta tela apresenta os dados disponibilizados pelo controller e mostra como a camada de visualização
+        pode organizar a informação de forma mais clara para o usuário.
+    </p>
+    <p class="mb-0">Atualizado em: <strong><%= horaAgora %></strong></p>
+</section>
+
+<section class="row g-4 mt-1">
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span class="metric-label">Registros carregados</span>
+            <span class="metric-value"><%= listaPessoas.length %></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span class="metric-label">Tecnologia base</span>
+            <span class="metric-value fs-4">NestJS MVC</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span class="metric-label">Camada visual</span>
+            <span class="metric-value fs-4">EJS + Bootstrap</span>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mt-1">
+    <div class="col-lg-5">
+        <div class="content-card">
+            <h2 class="section-title">Lista de pessoas</h2>
+            <ul class="people-list">
+                <% for (let index = 0; index < listaPessoas.length; index++) { %>
+                    <li class="people-item">
+                        <span class="people-index"><%= index + 1 %></span>
+                        <div>
+                            <span class="people-name"><%= listaPessoas[index].nome %></span>
+                            <a class="people-mail" href="mailto:<%= listaPessoas[index].email %>"><%= listaPessoas[index].email %></a>
+                        </div>
+                    </li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="content-card table-card">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <h2 class="section-title mb-1">Tabela de consulta</h2>
+                    <p class="page-caption">Os mesmos dados também são exibidos em formato tabular.</p>
+                </div>
+                <span class="info-badge">Leitura rápida e organizada</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for (let index = 0; index < listaPessoas.length; index++) { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><%= listaPessoas[index].nome %></td>
+                                <td><%= listaPessoas[index].email %></td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

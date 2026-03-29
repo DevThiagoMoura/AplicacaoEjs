@@ -1,0 +1,311 @@
+:root {
+    --cor-fundo: #f4f7fb;
+    --cor-superficie: #ffffff;
+    --cor-superficie-suave: #eef3f8;
+    --cor-primaria: #1f4f82;
+    --cor-primaria-escura: #163a60;
+    --cor-secundaria: #3f7cac;
+    --cor-destaque: #d8e6f4;
+    --cor-texto: #203040;
+    --cor-texto-suave: #607080;
+    --cor-borda: #d8e1eb;
+    --sombra-card: 0 18px 45px rgba(19, 39, 64, 0.08);
+    --raio-card: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(63, 124, 172, 0.12), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, var(--cor-fundo) 100%);
+    color: var(--cor-texto);
+}
+
+a {
+    color: inherit;
+}
+
+.app-shell main {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.app-navbar {
+    background: rgba(16, 34, 56, 0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(10, 24, 40, 0.12);
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.app-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.page-hero {
+    background: linear-gradient(135deg, rgba(31, 79, 130, 0.96), rgba(63, 124, 172, 0.92));
+    color: #ffffff;
+    border-radius: 28px;
+    padding: 2.5rem;
+    box-shadow: var(--sombra-card);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -60px -80px auto;
+    width: 220px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+}
+
+.page-hero p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #f6fbff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+}
+
+.content-card {
+    background: var(--cor-superficie);
+    border: 1px solid rgba(216, 225, 235, 0.8);
+    border-radius: var(--raio-card);
+    padding: 1.5rem;
+    box-shadow: var(--sombra-card);
+    height: 100%;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--cor-primaria-escura);
+}
+
+.metric-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    padding: 1.15rem;
+    box-shadow: 0 10px 25px rgba(19, 39, 64, 0.05);
+    height: 100%;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cor-texto-suave);
+    margin-bottom: 0.45rem;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+}
+
+.people-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.people-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.people-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.people-index {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    color: var(--cor-primaria-escura);
+    font-weight: 700;
+}
+
+.people-name {
+    display: block;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.people-mail {
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+}
+
+.table-card .table {
+    margin-bottom: 0;
+}
+
+.table-card thead th {
+    border-bottom-width: 1px;
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table-card tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.app-footer {
+    border-top: 1px solid rgba(216, 225, 235, 0.8);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+}
+
+.footer-note {
+    margin: 0;
+    color: var(--cor-texto-suave);
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.login-card {
+    width: min(100%, 430px);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(216, 225, 235, 0.9);
+    border-radius: 28px;
+    box-shadow: 0 30px 70px rgba(17, 36, 59, 0.16);
+    padding: 2rem;
+}
+
+.login-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+    margin-bottom: 0.35rem;
+}
+
+.login-subtitle {
+    color: var(--cor-texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+.login-card label {
+    font-weight: 600;
+    color: var(--cor-primaria-escura);
+}
+
+.login-card .form-control {
+    min-height: 48px;
+    border-radius: 14px;
+    border-color: var(--cor-borda);
+}
+
+.login-card .form-control:focus {
+    border-color: rgba(31, 79, 130, 0.55);
+    box-shadow: 0 0 0 0.25rem rgba(31, 79, 130, 0.12);
+}
+
+.btn-primary-soft {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 14px;
+    padding: 0.8rem 1.1rem;
+}
+
+.btn-primary-soft:hover,
+.btn-primary-soft:focus {
+    background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-primaria));
+    color: #ffffff;
+}
+
+.info-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: var(--cor-superficie-suave);
+    color: var(--cor-primaria-escura);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--cor-borda);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbfdff 0%, #f2f7fb 100%);
+}
+
+.empty-state h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--cor-primaria-escura);
+}
+
+.page-caption {
+    color: var(--cor-texto-suave);
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .page-hero {
+        padding: 2rem 1.5rem;
+    }
+
+    .login-page {
+        padding: 1.25rem;
+    }
+
+    .login-card {
+        padding: 1.5rem;
+    }
+}
